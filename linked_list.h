@@ -4,7 +4,7 @@
 typedef struct Node Node;
 typedef struct LinkedList LinkedList;
 
-LinkedList *create_linked_list();
+LinkedList *create_linked_list(void);
 bool prepend(LinkedList *list, int value);
 bool append(LinkedList *list, int value);
 int remove_head(LinkedList *list);

@@ -16,10 +16,13 @@ struct Node{
 
 LinkedList *create_linked_list(){
     LinkedList *list = malloc(sizeof(LinkedList));
-    list->head = NULL;
-    list->tail = NULL;
-    list->size = 0;
-    return list;
+    if(list != NULL){
+        list->head = NULL;
+        list->tail = NULL;
+        list->size = 0;
+        return list;
+    }
+    return NULL;
 }
 
 bool prepend(LinkedList *list, int value){
@@ -34,6 +37,7 @@ bool prepend(LinkedList *list, int value){
         list->size++;
         return true;
     }else{
+        free(new_node);
         return false;
     }
 }
@@ -55,6 +59,7 @@ bool append(LinkedList *list, int value){
         list->size++;
         return true;
     } else{
+        free(new_node);
         return false;
     }
 }
@@ -82,16 +87,21 @@ bool remove_value(LinkedList *list, int value){
         Node *prev = NULL;
         while(current != NULL){
             if(current->value == value){
-                if(prev == NULL){
+                if(current == list->head){
                     list->head = list->head->next;
                     if(list->head == list->tail){
                         list->tail = NULL;
                     }
+                } else if(current == list->tail){
+                    list->tail = prev;
+                    list->tail->next = NULL;
+                    if(list->tail == list->head){
+                        list->tail = NULL;
+                        list->head->next = NULL;
+                    }
+                    
                 } else{
                     prev->next = current->next;
-                    if(current == list->tail){
-                        list->tail = NULL;
-                    }
                 }
                 free(current);
                 list->size--;
@@ -155,6 +165,5 @@ bool destroy(LinkedList *list){
         free(current);
     }
     free(list);
-    list = NULL; //list now serves as a sentinel to prevent double free
     return true;
 }
