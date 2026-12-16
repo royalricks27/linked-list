@@ -1,6 +1,7 @@
 #include "linked_list.h"
 #include<stdlib.h>
 #include<stdio.h>
+#include<limits.h>
 
 struct LinkedList{
     Node *head;
@@ -23,7 +24,7 @@ LinkedList *create_linked_list(){
 
 bool prepend(LinkedList *list, int value){
     Node *new_node = malloc(sizeof(Node));
-    if(new_node != NULL){
+    if(list != NULL && new_node != NULL){
         new_node->value = value;
         if(list->head != NULL){
             new_node->next = list->head;
@@ -41,7 +42,7 @@ bool prepend(LinkedList *list, int value){
 
 bool append(LinkedList *list, int value){
     Node *new_node = malloc(sizeof(Node));
-    if(new_node != NULL){
+    if(list != NULL && new_node != NULL){
         new_node->value = value;
         new_node->next = NULL;
         if(list->head == NULL){
@@ -60,8 +61,56 @@ bool append(LinkedList *list, int value){
     }
 }
 
+int remove_head(LinkedList *list){
+    int value = INT_MIN; //If this function fails, return an error number
+    if(list != NULL && list->head != NULL){
+        value = list->head->value;
+        Node *temp = list->head;
+        if(list->head->next == list->tail){
+            list->head = list->tail;
+            list->tail = NULL;
+        } else{
+            list->head = list->head->next;
+        }
+        free(temp);
+        list->size--;
+    }
+    return value;
+}
+
+bool remove_value(LinkedList *list, int value){
+    if(list != NULL && list->head != NULL){
+        Node *current = list->head;
+        Node *prev = NULL;
+        while(current != NULL){
+            if(current->value == value){
+                if(prev == NULL){
+                    list->head = list->head->next;
+                    if(list->head == list->tail){
+                        list->tail = NULL;
+                    }
+                } else{
+                    prev->next = current->next;
+                    if(current == list->tail){
+                        list->tail = NULL;
+                    }
+                }
+                free(current);
+                list->size--;
+                return true;
+            }
+            prev = current;
+            current = current->next;
+        }
+    }
+    return false;
+}
+
 int size(LinkedList *list){
-    return list->size;
+    if(list != NULL){
+        return list->size;
+    }
+    return INT_MIN; //If list has been destroyed or failed to create, return error number
 }
 
 bool destroy(LinkedList *list){
