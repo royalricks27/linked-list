@@ -15,7 +15,7 @@ struct Node{
 };
 
 LinkedList *create_linked_list(){
-    LinkedList *list = malloc(sizeof(Node) * 2 + sizeof(int));
+    LinkedList *list = malloc(sizeof(LinkedList));
     list->head = NULL;
     list->tail = NULL;
     list->size = 0;
@@ -26,11 +26,9 @@ bool prepend(LinkedList *list, int value){
     Node *new_node = malloc(sizeof(Node));
     if(list != NULL && new_node != NULL){
         new_node->value = value;
-        if(list->head != NULL){
-            new_node->next = list->head;
-            if(list->tail == NULL){
-                list->tail = list->head;
-            }
+        new_node->next = list->head;
+        if(list->head != NULL && list->tail == NULL){
+            list->tail = list->head;
         }
         list->head = new_node;
         list->size++;
@@ -104,6 +102,37 @@ bool remove_value(LinkedList *list, int value){
         }
     }
     return false;
+}
+
+bool find_value(LinkedList *list, int value){
+    if(list != NULL && list->head != NULL){
+        Node *current = list->head;
+        while(current->value != value && current->next != NULL){
+            current = current->next;
+        }
+        if(current->value == value){
+            return true;
+        }
+    }
+    return false;
+}
+
+void print_list(LinkedList *list){
+    if(list != NULL){
+        if(list->head == NULL){
+            printf("%p: <empty>\n", (void *)list);
+        } else{
+            printf("%p: ", (void *)list);
+            Node *current = list->head;
+            while(current->next != NULL){
+                printf("%d -> ", current->value);
+                current = current->next;
+            }
+            printf("%d\n", current->value);
+        }
+    } else{
+        printf("Error: NULL pointer\n");
+    }
 }
 
 int size(LinkedList *list){

@@ -9,7 +9,8 @@ bool prepend(LinkedList *list, int value);
 bool append(LinkedList *list, int value);
 int remove_head(LinkedList *list);
 bool remove_value(LinkedList *list, int value);
-int find_value(LinkedList *list, int value);
+bool find_value(LinkedList *list, int value);
+void print_list(LinkedList *list);
 int size(LinkedList *list);
 bool destroy(LinkedList *list);
 
