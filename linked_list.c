@@ -1,4 +1,5 @@
 #include "linked_list.h"
+#include<stdlib.h>
 #include<stdio.h>
 
 struct LinkedList{
@@ -11,3 +12,71 @@ struct Node{
     int value;
     Node *next;
 };
+
+LinkedList *create_linked_list(){
+    LinkedList *list = malloc(sizeof(Node) * 2 + sizeof(int));
+    list->head = NULL;
+    list->tail = NULL;
+    list->size = 0;
+    return list;
+}
+
+bool prepend(LinkedList *list, int value){
+    Node *new_node = malloc(sizeof(Node));
+    if(new_node != NULL){
+        new_node->value = value;
+        if(list->head != NULL){
+            new_node->next = list->head;
+            if(list->tail == NULL){
+                list->tail = list->head;
+            }
+        }
+        list->head = new_node;
+        list->size++;
+        return true;
+    }else{
+        return false;
+    }
+}
+
+bool append(LinkedList *list, int value){
+    Node *new_node = malloc(sizeof(Node));
+    if(new_node != NULL){
+        new_node->value = value;
+        new_node->next = NULL;
+        if(list->head == NULL){
+            list->head = new_node;
+        } else if(list->tail == NULL){
+            list->tail = new_node;
+            list->head->next = list->tail;
+        } else{
+            list->tail->next = new_node;
+            list->tail = new_node;
+        }
+        list->size++;
+        return true;
+    } else{
+        return false;
+    }
+}
+
+int size(LinkedList *list){
+    return list->size;
+}
+
+bool destroy(LinkedList *list){
+    if(list == NULL){ //To prevent double freeing list
+        return false;
+    } else if(list->head != NULL){
+        Node *current = list->head;
+        while(current->next != NULL){
+            Node *temp = current->next;
+            free(current);
+            current = temp;
+        }
+        free(current);
+    }
+    free(list);
+    list = NULL; //list now serves as a sentinel to prevent double free
+    return true;
+}

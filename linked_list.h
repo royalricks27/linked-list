@@ -4,4 +4,14 @@
 typedef struct Node Node;
 typedef struct LinkedList LinkedList;
 
+LinkedList *create_linked_list();
+bool prepend(LinkedList *list, int value);
+bool append(LinkedList *list, int value);
+int remove_head(LinkedList *list);
+int remove_tail(LinkedList *list);
+int remove_value(LinkedList *list, int value);
+int find_value(LinkedList *list, int value);
+int size(LinkedList *list);
+bool destroy(LinkedList *list);
+
 #endif
