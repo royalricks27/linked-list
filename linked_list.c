@@ -67,15 +67,13 @@ bool append(LinkedList *list, int value){
 int remove_head(LinkedList *list){
     int value = INT_MIN; //If this function fails, return an error number
     if(list != NULL && list->head != NULL){
-        value = list->head->value;
-        Node *temp = list->head;
-        if(list->head->next == list->tail){
-            list->head = list->tail;
+        Node *old = list->head;
+        value = old->value;
+        list->head = old->next;
+        if(list->head == list->tail){
             list->tail = NULL;
-        } else{
-            list->head = list->head->next;
         }
-        free(temp);
+        free(old);
         list->size--;
     }
     return value;
@@ -92,16 +90,14 @@ bool remove_value(LinkedList *list, int value){
                     if(list->head == list->tail){
                         list->tail = NULL;
                     }
-                } else if(current == list->tail){
-                    list->tail = prev;
-                    list->tail->next = NULL;
-                    if(list->tail == list->head){
-                        list->tail = NULL;
-                        list->head->next = NULL;
-                    }
-                    
                 } else{
                     prev->next = current->next;
+                }
+                if(current == list->tail){
+                    list->tail = prev;
+                }
+                if(list->head == list->tail){
+                    list->tail = NULL;
                 }
                 free(current);
                 list->size--;
@@ -153,16 +149,15 @@ int size(LinkedList *list){
 }
 
 bool destroy(LinkedList *list){
-    if(list == NULL){ //To prevent double freeing list
+    if(list == NULL){ //Caller must set list = NULL after destroy
         return false;
     } else if(list->head != NULL){
         Node *current = list->head;
-        while(current->next != NULL){
-            Node *temp = current->next;
+        while(current != NULL){
+            Node *next = current->next;
             free(current);
-            current = temp;
+            current = next;
         }
-        free(current);
     }
     free(list);
     return true;
